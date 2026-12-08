@@ -1,8 +1,8 @@
 {
-  "new": 105,
+  "new": 104,
   "learn": 34,
   "review": 945,
-  "total_due": 1084,
+  "total_due": 1083,
   "decks": [
     {
       "name": "Cardiology",
@@ -30,7 +30,7 @@
     },
     {
       "name": "Internal Medicine",
-      "new": 10,
+      "new": 9,
       "learn": 0,
       "review": 0
     },
@@ -65,5 +65,5 @@
       "review": 270
     }
   ],
-  "updated": "2026-12-04T15:51:25+00:00"
+  "updated": "2026-12-08T03:50:13+00:00"
 }
