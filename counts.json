@@ -1,14 +1,14 @@
 {
-  "new": 104,
+  "new": 105,
   "learn": 34,
-  "review": 945,
-  "total_due": 1083,
+  "review": 949,
+  "total_due": 1088,
   "decks": [
     {
       "name": "Cardiology",
       "new": 10,
       "learn": 1,
-      "review": 358
+      "review": 360
     },
     {
       "name": "Cardiology Trials",
@@ -30,7 +30,7 @@
     },
     {
       "name": "Internal Medicine",
-      "new": 9,
+      "new": 10,
       "learn": 0,
       "review": 0
     },
@@ -62,8 +62,8 @@
       "name": "The Only EKG Deck You'll Ever Need",
       "new": 15,
       "learn": 6,
-      "review": 270
+      "review": 272
     }
   ],
-  "updated": "2026-12-08T03:50:13+00:00"
+  "updated": "2026-12-08T12:51:26+00:00"
 }
