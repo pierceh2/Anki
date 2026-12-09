@@ -3,10 +3,76 @@
 ## Question bank counts
 
 The `Update question bank counts` GitHub Actions workflow records MKSAP's
-completed-question count and AMBOSS's answered-question count by date. AMBOSS
-history is separated by the bank name shown on its performance analysis page.
-The scheduled run targets 8:45pm Eastern and adds a random delay of up to
-30 minutes. Use `workflow_dispatch` to run it immediately.
+displayed completed-question count and AMBOSS's current analysis count. It
+runs approximately at 9am, noon, 6pm, and 11pm America/New_York. GitHub Actions
+cron uses UTC, so the workflow schedules midpoint UTC times within 30 minutes
+of each target in both standard and daylight time. Runs are not discarded or
+delayed based on their actual start time; `workflow_dispatch` runs immediately.
+Each provider is fetched independently. On a partial failure, successful
+provider data is saved, the failed provider's old values and fetch timestamp
+remain unchanged, and the workflow reports failure. The commit step still
+publishes successful provider updates.
+
+The existing `question_counts.json` format and cumulative metrics are retained:
+
+```json
+{
+  "mksap": {
+    "YYYY-MM-DD": 111
+  },
+  "amboss": {
+    "Cardiology": {
+      "YYYY-MM-DD": 228
+    }
+  }
+}
+```
+
+The date keys are America/New_York **fetch dates**, not study dates. Values are
+cumulative snapshots; an unchanged run on the same date overwrites the same
+date key rather than appending another record. MKSAP's page exposes its
+displayed completed-question total, but does not distinguish attempts from
+unique questions. AMBOSS explicitly reports both attempts and unique questions
+when its analysis text says “attempts across ... unique questions”; the legacy
+count remains the attempts value. When AMBOSS only says “questions answered
+out of”, the exporter preserves that displayed count and marks attempts versus
+unique questions as unspecified.
+
+`question_counts_metadata.json` is a separate, versioned freshness/metric
+sidecar. It does not replace or reset the cumulative JSON:
+
+```json
+{
+  "version": 1,
+  "timezone": "UTC",
+  "snapshot_date_semantics": "Date keys in question_counts.json are fetch dates for cumulative snapshots, not dates of study.",
+  "providers": {
+    "mksap": {
+      "last_fetched_at": "2026-12-09T15:00:00+00:00",
+      "count_metric": "displayed_completed_questions",
+      "attempts_vs_unique": "not exposed by the page counter"
+    },
+    "amboss": {
+      "banks": {
+        "Cardiology": {
+          "last_fetched_at": "2026-12-09T15:00:00+00:00",
+          "count_metric": "answer_attempts",
+          "attempts": 228,
+          "unique_questions": 216
+        }
+      }
+    }
+  }
+}
+```
+
+The exporter currently reads only cumulative counters from the authenticated
+MKSAP question-bank page and AMBOSS performance-analysis page. It does not
+extract dates or per-day session records from either page. Therefore no
+versioned daily-activity history is emitted: cumulative increases cannot be
+assigned to individual study dates, and the fetch timestamps in the sidecar
+must not be treated as study timestamps. The exact availability of other
+historical activity views has not been live-verified in this environment.
 
 Add these repository Actions secrets before enabling the workflow:
 

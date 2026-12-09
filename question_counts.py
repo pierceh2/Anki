@@ -3,10 +3,10 @@ import argparse
 import asyncio
 import json
 import os
-import random
 import re
+import sys
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -19,7 +19,9 @@ except ModuleNotFoundError:  # pragma: no cover - used for local unit tests
     async_playwright = None  # type: ignore[assignment]
 
 OUT = Path("question_counts.json")
+META_OUT = Path("question_counts_metadata.json")
 EASTERN = ZoneInfo("America/New_York")
+SCHEDULE_UTC_TIMES = ((13, 30), (16, 30), (22, 30), (3, 30))
 
 
 async def fill_first(page: Page, selectors: list[str], value: str) -> bool:
@@ -245,21 +247,21 @@ def extract_mksap_completed_count(text: str) -> int | None:
     return None
 
 
-def extract_amboss_count(text: str) -> tuple[str, int]:
+def extract_amboss_activity(text: str) -> dict[str, Any]:
+    bank = extract_amboss_bank(text)
     normalized = re.sub(r"\s+", " ", text).strip()
-    bank_match = re.search(
-        r"(?i)your\s+performance\s+analysis\s+(?:for\s+)?(.+?)(?=\s+(?:overall[,]?\s+you\s+answered|questions?\s+answered)|$)",
-        normalized,
-    )
-    if not bank_match:
-        raise RuntimeError("Could not identify the AMBOSS bank on the performance analysis page.")
-    bank = bank_match.group(1).strip(" .:-")
     attempts_match = re.search(
-        r"(?i)overall[,]?\s+you\s+answered\s+([\d,]+)\s+attempts?\s+across\s+[\d,]+\s+unique\s+questions?\b",
+        r"(?i)overall[,]?\s+you\s+answered\s+([\d,]+)\s+attempts?\s+across\s+([\d,]+)\s+unique\s+questions?\b",
         normalized,
     )
     if attempts_match:
-        return bank, int(attempts_match.group(1).replace(",", ""))
+        return {
+            "bank": bank,
+            "count": int(attempts_match.group(1).replace(",", "")),
+            "metric": "answer_attempts",
+            "attempts": int(attempts_match.group(1).replace(",", "")),
+            "unique_questions": int(attempts_match.group(2).replace(",", "")),
+        }
 
     count_match = re.search(
         r"(?i)questions?\s+answered\s+([\d,]+)\s+out\s+of\s+([\d,]+)",
@@ -267,7 +269,38 @@ def extract_amboss_count(text: str) -> tuple[str, int]:
     )
     if not count_match:
         raise RuntimeError("Could not find the AMBOSS questions-answered count.")
-    return bank, int(count_match.group(1).replace(",", ""))
+    count = int(count_match.group(1).replace(",", ""))
+    return {
+        "bank": bank,
+        "count": count,
+        "metric": "displayed_questions_answered_unspecified",
+        "attempts": None,
+        "unique_questions": None,
+    }
+
+
+def extract_amboss_bank(text: str) -> str:
+    for line in text.splitlines():
+        match = re.fullmatch(
+            r"\s*your\s+performance\s+analysis\s+for\s+(.{1,100}?)\s*",
+            line,
+            re.I,
+        )
+        if match:
+            bank = re.sub(r"\s+", " ", match.group(1)).strip(" .:-")
+            if bank:
+                return bank
+    if not re.search(r"(?im)^\s*your\s+performance\s+analysis\s+for\b", text):
+        raise RuntimeError("Could not identify the AMBOSS bank on the performance analysis page.")
+    raise RuntimeError(
+        "AMBOSS performance analysis heading did not contain a bounded bank name."
+    )
+
+
+def extract_amboss_count(text: str) -> tuple[str, int]:
+    """Compatibility wrapper for callers that only need the legacy count."""
+    activity = extract_amboss_activity(text)
+    return activity["bank"], activity["count"]
 
 
 async def read_mksap_count(page: Page, username: str, password: str) -> int:
@@ -310,7 +343,7 @@ async def read_mksap_count(page: Page, username: str, password: str) -> int:
     )
 
 
-async def read_amboss_count(page: Page, email: str, password: str) -> tuple[str, int]:
+async def read_amboss_count(page: Page, email: str, password: str) -> dict[str, Any]:
     await page.goto("https://next.amboss.com/us/login", wait_until="domcontentloaded")
     await login_if_needed(page, email, password, "AMBOSS")
 
@@ -320,8 +353,7 @@ async def read_amboss_count(page: Page, email: str, password: str) -> tuple[str,
     for _ in range(12):
         text = await page.locator("body").inner_text()
         try:
-            bank, count = extract_amboss_count(text)
-            return bank, count
+            return extract_amboss_activity(text)
         except RuntimeError:
             await page.wait_for_timeout(2_000)
 
@@ -333,39 +365,118 @@ async def read_amboss_count(page: Page, email: str, password: str) -> tuple[str,
     ][:20]
     raise RuntimeError(
         "Could not identify the AMBOSS bank or question-count text on the analysis page. "
-        f"URL: {page.url.split('?')[0]}; text clues: {clues}; body preview: {text[:500]}"
+        f"URL: {page.url.split('?')[0]}; text clues: {clues}"
     )
 
 
-def record_counts(mksap: int, amboss_bank: str, amboss: int) -> None:
-    data = json.loads(OUT.read_text()) if OUT.exists() else {"mksap": {}, "amboss": {}}
-    date = datetime.now(EASTERN).date().isoformat()
-    data.setdefault("mksap", {})[date] = mksap
-    data.setdefault("amboss", {}).setdefault(amboss_bank, {})[date] = amboss
-    OUT.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
-    print(f"Recorded {date}: MKSAP {mksap}; AMBOSS {amboss_bank} {amboss}")
+def local_schedule_targets(day: datetime) -> list[datetime]:
+    local_day = day.astimezone(EASTERN).date()
+    return [
+        datetime.combine(local_day, datetime.min.time(), tzinfo=EASTERN).replace(
+            hour=hour
+        )
+        for hour in (9, 12, 18, 23)
+    ]
 
 
-def scheduled_run_target(now: datetime) -> datetime | None:
-    if now.hour == 11 and now.minute >= 30 or now.hour == 12 and now.minute <= 30:
-        return now.replace(hour=12, minute=0, second=0, microsecond=0)
-    if now.hour == 20 and now.minute >= 30 or now.hour == 21 and now.minute <= 30:
-        return now.replace(hour=20, minute=45, second=0, microsecond=0) + timedelta(
-            minutes=random.randint(0, 30)
+def wait_for_scheduled_window(now: datetime | None = None) -> None:
+    """Keep the legacy CLI flag, but never reject delayed scheduled runs."""
+    pass
+
+
+def write_json_if_changed(path: Path, data: dict[str, Any]) -> bool:
+    encoded = json.dumps(data, indent=2, sort_keys=True) + "\n"
+    if path.exists() and path.read_text() == encoded:
+        return False
+    path.write_text(encoded)
+    return True
+
+
+def amboss_metric_change(activity: dict[str, Any], metadata_out: Path = META_OUT) -> str | None:
+    if not metadata_out.exists():
+        return None
+    metadata = json.loads(metadata_out.read_text())
+    bank_metadata = (
+        metadata.get("providers", {})
+        .get("amboss", {})
+        .get("banks", {})
+        .get(activity["bank"], {})
+    )
+    previous_metric = bank_metadata.get("count_metric")
+    if previous_metric and previous_metric != activity["metric"]:
+        return (
+            f"AMBOSS metric changed for {activity['bank']!r} from "
+            f"{previous_metric!r} to {activity['metric']!r}; retaining the previous "
+            "cumulative series rather than mixing metrics."
         )
     return None
 
 
-def wait_for_scheduled_window() -> None:
-    now = datetime.now(EASTERN)
-    target = scheduled_run_target(now)
-    if target is None:
-        raise SystemExit(
-            "Scheduled run is outside the noon or 8:30-9:30pm Eastern windows; skipping."
+def record_counts(
+    mksap: int | None,
+    amboss: dict[str, Any] | None,
+    fetched_at: datetime | None = None,
+    out: Path = OUT,
+    metadata_out: Path = META_OUT,
+) -> tuple[bool, bool]:
+    fetched_at = fetched_at or datetime.now(timezone.utc)
+    fetched_at = fetched_at.astimezone(timezone.utc)
+    snapshot_date = fetched_at.astimezone(EASTERN).date().isoformat()
+    data = json.loads(out.read_text()) if out.exists() else {"mksap": {}, "amboss": {}}
+    had_mksap_snapshots = bool(data.get("mksap"))
+    had_amboss_snapshots = data.get("amboss", {})
+    metadata = (
+        json.loads(metadata_out.read_text())
+        if metadata_out.exists()
+        else {
+            "version": 1,
+            "timezone": "UTC",
+            "snapshot_date_semantics": (
+                "Date keys in question_counts.json are fetch dates for cumulative "
+                "snapshots, not dates of study."
+            ),
+            "providers": {"mksap": {}, "amboss": {"banks": {}}},
+        }
+    )
+
+    if mksap is not None:
+        data.setdefault("mksap", {})[snapshot_date] = mksap
+        mksap_metadata = metadata.setdefault("providers", {}).setdefault(
+            "mksap", {}
         )
-    delay = max(0, (target - now).total_seconds())
-    if delay:
-        time.sleep(delay)
+        if "count_metric" not in mksap_metadata and had_mksap_snapshots:
+            mksap_metadata["historical_metric_continuity"] = (
+                "unverified_before_first_metadata_snapshot"
+            )
+        mksap_metadata.update(
+            {
+                "last_fetched_at": fetched_at.isoformat(timespec="seconds"),
+                "count_metric": "displayed_completed_questions",
+                "attempts_vs_unique": "not exposed by the page counter",
+            }
+        )
+
+    if amboss is not None:
+        bank = amboss["bank"]
+        data.setdefault("amboss", {}).setdefault(bank, {})[snapshot_date] = amboss["count"]
+        provider_metadata = metadata.setdefault("providers", {}).setdefault(
+            "amboss", {"banks": {}}
+        )
+        bank_metadata = provider_metadata.setdefault("banks", {}).setdefault(bank, {})
+        if "count_metric" not in bank_metadata and had_amboss_snapshots.get(bank):
+            bank_metadata["historical_metric_continuity"] = (
+                "unverified_before_first_metadata_snapshot"
+            )
+        bank_metadata.update(
+            {
+                "last_fetched_at": fetched_at.isoformat(timespec="seconds"),
+                "count_metric": amboss["metric"],
+                "attempts": amboss["attempts"],
+                "unique_questions": amboss["unique_questions"],
+            }
+        )
+
+    return write_json_if_changed(out, data), write_json_if_changed(metadata_out, metadata)
 
 
 async def fresh_page(browser: Any) -> tuple[Any, Page]:
@@ -375,37 +486,80 @@ async def fresh_page(browser: Any) -> tuple[Any, Page]:
     return context, await context.new_page()
 
 
+async def fetch_provider(
+    provider: str, operation: Any, failures: dict[str, str]
+) -> Any | None:
+    try:
+        return await operation()
+    except Exception as exc:
+        failures[provider] = str(exc) or type(exc).__name__
+        return None
+
+
+def required_credential(name: str) -> str:
+    value = os.environ.get(name)
+    if not value:
+        raise RuntimeError(f"Required {name} secret is not configured.")
+    return value
+
+
 async def scrape() -> None:
     if async_playwright is None:
         raise RuntimeError("playwright is not installed. Install it with 'pip install playwright'.")
 
-    mksap_user = os.environ["MKSAP_USERNAME"]
-    mksap_password = os.environ["MKSAP_PASSWORD"]
-    amboss_email = os.environ["AMBOSS_EMAIL"]
-    amboss_password = os.environ["AMBOSS_PASSWORD"]
-
+    failures: dict[str, str] = {}
+    mksap_count: int | None = None
+    amboss_activity: dict[str, Any] | None = None
     async with async_playwright() as playwright:
         browser = await playwright.chromium.launch(headless=True)
         try:
-            mksap_context, mksap_page = await fresh_page(browser)
-            try:
-                mksap_count = await read_mksap_count(mksap_page, mksap_user, mksap_password)
-            finally:
-                await mksap_page.close()
-                await mksap_context.close()
+            async def fetch_mksap() -> int:
+                context, page = await fresh_page(browser)
+                try:
+                    return await read_mksap_count(
+                        page,
+                        required_credential("MKSAP_USERNAME"),
+                        required_credential("MKSAP_PASSWORD"),
+                    )
+                finally:
+                    await page.close()
+                    await context.close()
 
-            amboss_context, amboss_page = await fresh_page(browser)
-            try:
-                amboss_bank, amboss_count = await read_amboss_count(
-                    amboss_page, amboss_email, amboss_password
-                )
-            finally:
-                await amboss_page.close()
-                await amboss_context.close()
+            async def fetch_amboss() -> dict[str, Any]:
+                context, page = await fresh_page(browser)
+                try:
+                    return await read_amboss_count(
+                        page,
+                        required_credential("AMBOSS_EMAIL"),
+                        required_credential("AMBOSS_PASSWORD"),
+                    )
+                finally:
+                    await page.close()
+                    await context.close()
 
-            record_counts(mksap_count, amboss_bank, amboss_count)
+            mksap_count = await fetch_provider("MKSAP", fetch_mksap, failures)
+            amboss_activity = await fetch_provider(
+                "AMBOSS", fetch_amboss, failures
+            )
         finally:
             await browser.close()
+
+    if mksap_count is not None or amboss_activity is not None:
+        if amboss_activity is not None:
+            metric_error = amboss_metric_change(amboss_activity)
+            if metric_error:
+                failures["AMBOSS"] = metric_error
+                amboss_activity = None
+        record_counts(mksap_count, amboss_activity)
+    for provider in ("MKSAP", "AMBOSS"):
+        if provider in failures:
+            print(f"{provider} fetch failed: {failures[provider]}", file=sys.stderr)
+        else:
+            print(f"{provider} fetch succeeded.")
+    if failures:
+        raise RuntimeError(
+            "One or more provider fetches failed: " + ", ".join(failures)
+        )
 
 
 def main() -> None:

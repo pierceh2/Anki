@@ -2,11 +2,13 @@ name: Update question bank counts
 
 on:
   schedule:
-    # EST/UTC-5: 7:55am = 12:55 UTC, 11:55am = 16:55 UTC,
-    # 5pm = 22:00 UTC, 10pm = 03:00 UTC.
-    - cron: "55 12,16 * * *"
-    - cron: "0 22 * * *"
-    - cron: "0 3 * * *"
+    # Midpoint UTC times stay within 30 minutes of the target local times in
+    # both EST and EDT. GitHub may delay a scheduled run; the exporter does not
+    # reject it based on its start time.
+    - cron: "30 13 * * *" # ~9am Eastern
+    - cron: "30 16 * * *" # ~noon Eastern
+    - cron: "30 22 * * *" # ~6pm Eastern
+    - cron: "30 3 * * *" # ~11pm Eastern
   workflow_dispatch: {}
 
 permissions:
@@ -38,19 +40,15 @@ jobs:
           MKSAP_PASSWORD: ${{ secrets.MKSAP_PASSWORD }}
           AMBOSS_EMAIL: ${{ secrets.AMBOSS_EMAIL }}
           AMBOSS_PASSWORD: ${{ secrets.AMBOSS_PASSWORD }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
-            python question_counts.py --scheduled
-          else
-            python question_counts.py
-          fi
+        run: python question_counts.py
 
       - name: Commit if changed
+        if: always()
         run: |
-          if [ -n "$(git status --porcelain question_counts.json)" ]; then
+          if [ -n "$(git status --porcelain question_counts.json question_counts_metadata.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add question_counts.json
+            git add question_counts.json question_counts_metadata.json
             git commit -m "Update question counts"
             git push
           fi
