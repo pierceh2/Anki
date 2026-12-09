@@ -152,6 +152,47 @@ class StudyCountTests(unittest.TestCase):
             ],
         )
 
+    def test_database_hierarchy_groups_nested_decks_and_preserves_literal_colons(self):
+        day = date(2026, 12, 8)
+        reviewed_at = timestamp_ms(datetime(2026, 12, 8, 10, tzinfo=EASTERN))
+        database_decks = [
+            (10, "Mandarin"),
+            (11, "Mandarin\x1fVocabulary"),
+            (12, "Mandarin\x1fVocabulary\x1fVerbs"),
+            (20, "Mandarin: Vocabulary"),
+            (21, "Mandarin: Vocabulary\x1fAudio"),
+        ]
+        reviews = [
+            (reviewed_at, 101, 0, 11, 0),
+            (reviewed_at + 1, 102, 1, 12, 0),
+            (reviewed_at + 2, 103, 2, 21, 0),
+            (reviewed_at + 3, 104, 0, 12, 0),
+        ]
+
+        grouped = aggregate_reviews(
+            reviews, database_decks, EASTERN, 4, day, day
+        )[day.isoformat()]
+
+        self.assertEqual(
+            grouped,
+            [
+                {
+                    "deck_id": 10,
+                    "name": "Mandarin",
+                    "cards_studied": 3,
+                    "answers": 3,
+                },
+                {
+                    "deck_id": 20,
+                    "name": "Mandarin: Vocabulary",
+                    "cards_studied": 1,
+                    "answers": 1,
+                },
+            ],
+        )
+        self.assertEqual(sum(deck["cards_studied"] for deck in grouped), 4)
+        self.assertEqual(sum(deck["answers"] for deck in grouped), len(reviews))
+
     def test_study_history_change_rewrites_export_when_due_counts_are_unchanged(self):
         original = {
             "new": 1,

@@ -61,7 +61,10 @@ def study_day_start(day, zone, rollover_hour):
 
 def deck_groups(deck_rows):
     """Map each extant deck ID to its top-level deck ID and name."""
-    names_by_id = {int(deck_id): name for deck_id, name in deck_rows}
+    names_by_id = {
+        int(deck_id): name.replace("\x1f", "::")
+        for deck_id, name in deck_rows
+    }
     ids_by_name = {name: deck_id for deck_id, name in names_by_id.items()}
     groups = {}
     for deck_id, name in names_by_id.items():
