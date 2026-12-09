@@ -33,10 +33,10 @@ jobs:
 
       - name: Commit if changed
         run: |
-          if [ -n "$(git status --porcelain counts.json)" ]; then
+          if [ -n "$(git status --porcelain counts.json study_reconciliation.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add counts.json
+            git add counts.json study_reconciliation.json
             git commit -m "Update Anki counts"
             git push
           fi
