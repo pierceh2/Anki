@@ -3,80 +3,13 @@
   "timezone": "America/New_York",
   "rollover_hour": 4,
   "window_study_days": 14,
-  "latest_study_day": "2026-12-08",
+  "latest_study_day": "2026-12-09",
   "uncertainty": [
     "Revlog entries do not record historical deck IDs; activity is grouped using each card's current deck (or original deck when in a filtered deck).",
     "Moving a card can therefore change historical deck attribution; deleted cards or removed review history cannot be reconstructed.",
     "Anki review-history edits or sync corrections can change aggregate counts."
   ],
   "days": [
-    {
-      "date": "2026-11-25",
-      "starts_at": "2026-11-25T04:00:00-05:00",
-      "ends_at": "2026-11-26T04:00:00-05:00",
-      "decks": [
-        {
-          "deck_id": 1,
-          "name": "GRE Vocab",
-          "cards_studied": 0,
-          "answers": 0
-        },
-        {
-          "deck_id": 1752425211747,
-          "name": "Cardiology",
-          "cards_studied": 0,
-          "answers": 0
-        },
-        {
-          "deck_id": 1756694020382,
-          "name": "The Only EKG Deck You'll Ever Need",
-          "cards_studied": 0,
-          "answers": 0
-        },
-        {
-          "deck_id": 1756694191925,
-          "name": "Mandarin: Vocabulary",
-          "cards_studied": 21,
-          "answers": 23
-        },
-        {
-          "deck_id": 1760030618856,
-          "name": "Spanish: Refold ES1K",
-          "cards_studied": 0,
-          "answers": 0
-        },
-        {
-          "deck_id": 1769381921952,
-          "name": "Mandarin: z Sound Training",
-          "cards_studied": 0,
-          "answers": 0
-        },
-        {
-          "deck_id": 1769382622007,
-          "name": "Mandarin:z",
-          "cards_studied": 0,
-          "answers": 0
-        },
-        {
-          "deck_id": 1789320599952,
-          "name": "Du Chinese",
-          "cards_studied": 0,
-          "answers": 0
-        },
-        {
-          "deck_id": 1789492579487,
-          "name": "Cardiology Trials",
-          "cards_studied": 0,
-          "answers": 0
-        },
-        {
-          "deck_id": 1795574041845,
-          "name": "Internal Medicine",
-          "cards_studied": 0,
-          "answers": 0
-        }
-      ]
-    },
     {
       "date": "2026-11-26",
       "starts_at": "2026-11-26T04:00:00-05:00",
@@ -947,7 +880,74 @@
           "answers": 0
         }
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "starts_at": "2026-12-09T04:00:00-05:00",
+      "ends_at": "2026-12-10T04:00:00-05:00",
+      "decks": [
+        {
+          "deck_id": 1,
+          "name": "GRE Vocab",
+          "cards_studied": 0,
+          "answers": 0
+        },
+        {
+          "deck_id": 1752425211747,
+          "name": "Cardiology",
+          "cards_studied": 0,
+          "answers": 0
+        },
+        {
+          "deck_id": 1756694020382,
+          "name": "The Only EKG Deck You'll Ever Need",
+          "cards_studied": 0,
+          "answers": 0
+        },
+        {
+          "deck_id": 1756694191925,
+          "name": "Mandarin: Vocabulary",
+          "cards_studied": 0,
+          "answers": 0
+        },
+        {
+          "deck_id": 1760030618856,
+          "name": "Spanish: Refold ES1K",
+          "cards_studied": 0,
+          "answers": 0
+        },
+        {
+          "deck_id": 1769381921952,
+          "name": "Mandarin: z Sound Training",
+          "cards_studied": 0,
+          "answers": 0
+        },
+        {
+          "deck_id": 1769382622007,
+          "name": "Mandarin:z",
+          "cards_studied": 0,
+          "answers": 0
+        },
+        {
+          "deck_id": 1789320599952,
+          "name": "Du Chinese",
+          "cards_studied": 0,
+          "answers": 0
+        },
+        {
+          "deck_id": 1789492579487,
+          "name": "Cardiology Trials",
+          "cards_studied": 0,
+          "answers": 0
+        },
+        {
+          "deck_id": 1795574041845,
+          "name": "Internal Medicine",
+          "cards_studied": 0,
+          "answers": 0
+        }
+      ]
     }
   ],
-  "generated_at": "2026-12-09T01:53:44+00:00"
+  "generated_at": "2026-12-09T14:55:27+00:00"
 }
