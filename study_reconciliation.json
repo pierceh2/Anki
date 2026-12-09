@@ -895,20 +895,20 @@
         {
           "deck_id": 1752425211747,
           "name": "Cardiology",
-          "cards_studied": 0,
-          "answers": 0
+          "cards_studied": 3,
+          "answers": 3
         },
         {
           "deck_id": 1756694020382,
           "name": "The Only EKG Deck You'll Ever Need",
-          "cards_studied": 0,
-          "answers": 0
+          "cards_studied": 16,
+          "answers": 16
         },
         {
           "deck_id": 1756694191925,
           "name": "Mandarin: Vocabulary",
-          "cards_studied": 0,
-          "answers": 0
+          "cards_studied": 12,
+          "answers": 15
         },
         {
           "deck_id": 1760030618856,
@@ -943,11 +943,11 @@
         {
           "deck_id": 1795574041845,
           "name": "Internal Medicine",
-          "cards_studied": 0,
-          "answers": 0
+          "cards_studied": 10,
+          "answers": 27
         }
       ]
     }
   ],
-  "generated_at": "2026-12-09T14:55:27+00:00"
+  "generated_at": "2026-12-09T23:53:31+00:00"
 }

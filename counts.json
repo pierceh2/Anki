@@ -1,14 +1,14 @@
 {
-  "new": 105,
-  "learn": 34,
-  "review": 961,
-  "total_due": 1100,
+  "new": 95,
+  "learn": 32,
+  "review": 937,
+  "total_due": 1064,
   "decks": [
     {
       "name": "Cardiology",
       "new": 10,
       "learn": 1,
-      "review": 360
+      "review": 358
     },
     {
       "name": "Cardiology Trials",
@@ -30,7 +30,7 @@
     },
     {
       "name": "Internal Medicine",
-      "new": 10,
+      "new": 0,
       "learn": 0,
       "review": 0
     },
@@ -38,7 +38,7 @@
       "name": "Mandarin: Vocabulary",
       "new": 0,
       "learn": 0,
-      "review": 12
+      "review": 0
     },
     {
       "name": "Mandarin: z Sound Training",
@@ -61,8 +61,8 @@
     {
       "name": "The Only EKG Deck You'll Ever Need",
       "new": 15,
-      "learn": 6,
-      "review": 272
+      "learn": 4,
+      "review": 262
     }
   ],
   "study_history": {
@@ -5870,20 +5870,20 @@
           {
             "deck_id": 1752425211747,
             "name": "Cardiology",
-            "cards_studied": 0,
-            "answers": 0
+            "cards_studied": 3,
+            "answers": 3
           },
           {
             "deck_id": 1756694020382,
             "name": "The Only EKG Deck You'll Ever Need",
-            "cards_studied": 0,
-            "answers": 0
+            "cards_studied": 16,
+            "answers": 16
           },
           {
             "deck_id": 1756694191925,
             "name": "Mandarin: Vocabulary",
-            "cards_studied": 0,
-            "answers": 0
+            "cards_studied": 12,
+            "answers": 15
           },
           {
             "deck_id": 1760030618856,
@@ -5918,12 +5918,12 @@
           {
             "deck_id": 1795574041845,
             "name": "Internal Medicine",
-            "cards_studied": 0,
-            "answers": 0
+            "cards_studied": 10,
+            "answers": 27
           }
         ]
       }
     ]
   },
-  "updated": "2026-12-09T14:55:27+00:00"
+  "updated": "2026-12-09T23:53:31+00:00"
 }
