@@ -6,7 +6,7 @@
           "attempts": 238,
           "count_metric": "answer_attempts",
           "historical_metric_continuity": "unverified_before_first_metadata_snapshot",
-          "last_fetched_at": "2026-12-12T06:40:33+00:00",
+          "last_fetched_at": "2026-12-12T08:21:58+00:00",
           "unique_questions": 229
         }
       }
@@ -15,7 +15,7 @@
       "attempts_vs_unique": "not exposed by the page counter",
       "count_metric": "displayed_completed_questions",
       "historical_metric_continuity": "unverified_before_first_metadata_snapshot",
-      "last_fetched_at": "2026-12-12T06:40:33+00:00"
+      "last_fetched_at": "2026-12-12T08:21:58+00:00"
     }
   },
   "snapshot_date_semantics": "Date keys in question_counts.json are fetch dates for cumulative snapshots, not dates of study.",
