@@ -1,8 +1,8 @@
 {
   "new": 110,
   "learn": 35,
-  "review": 1043,
-  "total_due": 1188,
+  "review": 1062,
+  "total_due": 1207,
   "decks": [
     {
       "name": "Cardiology",
@@ -32,13 +32,13 @@
       "name": "Internal Medicine",
       "new": 10,
       "learn": 0,
-      "review": 0
+      "review": 1
     },
     {
       "name": "Mandarin: Vocabulary",
       "new": 5,
       "learn": 3,
-      "review": 107
+      "review": 125
     },
     {
       "name": "Mandarin: z Sound Training",
@@ -5925,5 +5925,5 @@
       }
     ]
   },
-  "updated": "2026-12-11T12:02:28+00:00"
+  "updated": "2026-12-12T05:54:10+00:00"
 }
