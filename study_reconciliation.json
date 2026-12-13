@@ -943,11 +943,11 @@
         {
           "deck_id": 1795574041845,
           "name": "Internal Medicine",
-          "cards_studied": 2,
-          "answers": 2
+          "cards_studied": 12,
+          "answers": 23
         }
       ]
     }
   ],
-  "generated_at": "2026-12-13T19:56:02+00:00"
+  "generated_at": "2026-12-13T21:38:18+00:00"
 }
