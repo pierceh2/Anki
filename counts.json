@@ -1,8 +1,8 @@
 {
   "new": 95,
-  "learn": 34,
-  "review": 908,
-  "total_due": 1037,
+  "learn": 33,
+  "review": 891,
+  "total_due": 1019,
   "decks": [
     {
       "name": "Cardiology",
@@ -61,8 +61,8 @@
     {
       "name": "The Only EKG Deck You'll Ever Need",
       "new": 15,
-      "learn": 6,
-      "review": 232
+      "learn": 5,
+      "review": 215
     }
   ],
   "study_history": {
@@ -5876,8 +5876,8 @@
           {
             "deck_id": 1756694020382,
             "name": "The Only EKG Deck You'll Ever Need",
-            "cards_studied": 0,
-            "answers": 0
+            "cards_studied": 23,
+            "answers": 23
           },
           {
             "deck_id": 1756694191925,
@@ -5925,5 +5925,5 @@
       }
     ]
   },
-  "updated": "2026-12-16T00:51:41+00:00"
+  "updated": "2026-12-16T01:07:53+00:00"
 }
