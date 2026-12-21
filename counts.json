@@ -70,74 +70,9 @@
     "timezone": "America/New_York",
     "rollover_hour": 4,
     "retention_days": 90,
-    "oldest_day": "2026-09-22",
-    "through_day": "2026-12-20",
+    "oldest_day": "2026-09-23",
+    "through_day": "2026-12-21",
     "days": [
-      {
-        "date": "2026-09-22",
-        "decks": [
-          {
-            "deck_id": 1,
-            "name": "GRE Vocab",
-            "cards_studied": 0,
-            "answers": 0
-          },
-          {
-            "deck_id": 1752425211747,
-            "name": "Cardiology",
-            "cards_studied": 0,
-            "answers": 0
-          },
-          {
-            "deck_id": 1756694020382,
-            "name": "The Only EKG Deck You'll Ever Need",
-            "cards_studied": 0,
-            "answers": 0
-          },
-          {
-            "deck_id": 1756694191925,
-            "name": "Mandarin: Vocabulary",
-            "cards_studied": 0,
-            "answers": 0
-          },
-          {
-            "deck_id": 1760030618856,
-            "name": "Spanish: Refold ES1K",
-            "cards_studied": 0,
-            "answers": 0
-          },
-          {
-            "deck_id": 1769381921952,
-            "name": "Mandarin: z Sound Training",
-            "cards_studied": 0,
-            "answers": 0
-          },
-          {
-            "deck_id": 1769382622007,
-            "name": "Mandarin:z",
-            "cards_studied": 0,
-            "answers": 0
-          },
-          {
-            "deck_id": 1789320599952,
-            "name": "Du Chinese",
-            "cards_studied": 0,
-            "answers": 0
-          },
-          {
-            "deck_id": 1789492579487,
-            "name": "Cardiology Trials",
-            "cards_studied": 0,
-            "answers": 0
-          },
-          {
-            "deck_id": 1795574041845,
-            "name": "Internal Medicine",
-            "cards_studied": 0,
-            "answers": 0
-          }
-        ]
-      },
       {
         "date": "2026-09-23",
         "decks": [
@@ -5922,8 +5857,73 @@
             "answers": 0
           }
         ]
+      },
+      {
+        "date": "2026-12-21",
+        "decks": [
+          {
+            "deck_id": 1,
+            "name": "GRE Vocab",
+            "cards_studied": 0,
+            "answers": 0
+          },
+          {
+            "deck_id": 1752425211747,
+            "name": "Cardiology",
+            "cards_studied": 0,
+            "answers": 0
+          },
+          {
+            "deck_id": 1756694020382,
+            "name": "The Only EKG Deck You'll Ever Need",
+            "cards_studied": 0,
+            "answers": 0
+          },
+          {
+            "deck_id": 1756694191925,
+            "name": "Mandarin: Vocabulary",
+            "cards_studied": 0,
+            "answers": 0
+          },
+          {
+            "deck_id": 1760030618856,
+            "name": "Spanish: Refold ES1K",
+            "cards_studied": 0,
+            "answers": 0
+          },
+          {
+            "deck_id": 1769381921952,
+            "name": "Mandarin: z Sound Training",
+            "cards_studied": 0,
+            "answers": 0
+          },
+          {
+            "deck_id": 1769382622007,
+            "name": "Mandarin:z",
+            "cards_studied": 0,
+            "answers": 0
+          },
+          {
+            "deck_id": 1789320599952,
+            "name": "Du Chinese",
+            "cards_studied": 0,
+            "answers": 0
+          },
+          {
+            "deck_id": 1789492579487,
+            "name": "Cardiology Trials",
+            "cards_studied": 0,
+            "answers": 0
+          },
+          {
+            "deck_id": 1795574041845,
+            "name": "Internal Medicine",
+            "cards_studied": 0,
+            "answers": 0
+          }
+        ]
       }
     ]
   },
-  "updated": "2026-12-21T04:51:23+00:00"
+  "updated": "2026-12-21T09:51:45+00:00"
 }
