@@ -901,8 +901,8 @@
         {
           "deck_id": 1756694020382,
           "name": "The Only EKG Deck You'll Ever Need",
-          "cards_studied": 0,
-          "answers": 0
+          "cards_studied": 1,
+          "answers": 1
         },
         {
           "deck_id": 1756694191925,
@@ -943,11 +943,11 @@
         {
           "deck_id": 1795574041845,
           "name": "Internal Medicine",
-          "cards_studied": 0,
-          "answers": 0
+          "cards_studied": 5,
+          "answers": 5
         }
       ]
     }
   ],
-  "generated_at": "2026-12-23T09:51:39+00:00"
+  "generated_at": "2026-12-24T07:51:40+00:00"
 }
