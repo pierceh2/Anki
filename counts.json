@@ -1,8 +1,8 @@
 {
   "new": 105,
-  "learn": 33,
-  "review": 697,
-  "total_due": 835,
+  "learn": 34,
+  "review": 685,
+  "total_due": 824,
   "decks": [
     {
       "name": "Cardiology",
@@ -37,8 +37,8 @@
     {
       "name": "Mandarin: Vocabulary",
       "new": 0,
-      "learn": 0,
-      "review": 12
+      "learn": 1,
+      "review": 0
     },
     {
       "name": "Mandarin: z Sound Training",
@@ -5882,8 +5882,8 @@
           {
             "deck_id": 1756694191925,
             "name": "Mandarin: Vocabulary",
-            "cards_studied": 0,
-            "answers": 0
+            "cards_studied": 16,
+            "answers": 16
           },
           {
             "deck_id": 1760030618856,
@@ -5925,5 +5925,5 @@
       }
     ]
   },
-  "updated": "2026-12-25T00:51:35+00:00"
+  "updated": "2026-12-25T01:51:32+00:00"
 }
