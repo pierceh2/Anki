@@ -907,8 +907,8 @@
         {
           "deck_id": 1756694191925,
           "name": "Mandarin: Vocabulary",
-          "cards_studied": 16,
-          "answers": 16
+          "cards_studied": 17,
+          "answers": 18
         },
         {
           "deck_id": 1760030618856,
@@ -949,5 +949,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-25T01:51:32+00:00"
+  "generated_at": "2026-12-25T05:51:34+00:00"
 }
