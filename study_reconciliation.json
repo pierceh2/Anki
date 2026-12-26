@@ -907,8 +907,8 @@
         {
           "deck_id": 1756694191925,
           "name": "Mandarin: Vocabulary",
-          "cards_studied": 0,
-          "answers": 0
+          "cards_studied": 2,
+          "answers": 3
         },
         {
           "deck_id": 1760030618856,
@@ -943,11 +943,11 @@
         {
           "deck_id": 1795574041845,
           "name": "Internal Medicine",
-          "cards_studied": 0,
-          "answers": 0
+          "cards_studied": 4,
+          "answers": 4
         }
       ]
     }
   ],
-  "generated_at": "2026-12-25T09:51:31+00:00"
+  "generated_at": "2026-12-26T04:51:31+00:00"
 }
