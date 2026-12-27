@@ -1,8 +1,8 @@
 {
   "new": 105,
   "learn": 33,
-  "review": 699,
-  "total_due": 837,
+  "review": 715,
+  "total_due": 853,
   "decks": [
     {
       "name": "Cardiology",
@@ -32,13 +32,13 @@
       "name": "Internal Medicine",
       "new": 10,
       "learn": 0,
-      "review": 0
+      "review": 2
     },
     {
       "name": "Mandarin: Vocabulary",
       "new": 0,
       "learn": 0,
-      "review": 0
+      "review": 5
     },
     {
       "name": "Mandarin: z Sound Training",
@@ -62,7 +62,7 @@
       "name": "The Only EKG Deck You'll Ever Need",
       "new": 15,
       "learn": 5,
-      "review": 25
+      "review": 34
     }
   ],
   "study_history": {
@@ -5925,5 +5925,5 @@
       }
     ]
   },
-  "updated": "2026-12-26T09:51:35+00:00"
+  "updated": "2026-12-27T04:51:42+00:00"
 }
