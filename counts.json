@@ -1,8 +1,8 @@
 {
   "new": 105,
   "learn": 35,
-  "review": 705,
-  "total_due": 845,
+  "review": 706,
+  "total_due": 846,
   "decks": [
     {
       "name": "Cardiology",
@@ -62,7 +62,7 @@
       "name": "The Only EKG Deck You'll Ever Need",
       "new": 15,
       "learn": 6,
-      "review": 31
+      "review": 32
     }
   ],
   "study_history": {
@@ -5925,5 +5925,5 @@
       }
     ]
   },
-  "updated": "2026-12-29T01:51:33+00:00"
+  "updated": "2026-12-29T04:51:36+00:00"
 }
