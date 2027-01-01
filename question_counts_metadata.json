@@ -3,11 +3,11 @@
     "amboss": {
       "banks": {
         "Internal Medicine (ABIM)": {
-          "attempts": 308,
+          "attempts": 312,
           "count_metric": "answer_attempts",
           "historical_metric_continuity": "unverified_before_first_metadata_snapshot",
-          "last_fetched_at": "2027-01-01T11:37:24+00:00",
-          "unique_questions": 299
+          "last_fetched_at": "2027-01-01T14:04:19+00:00",
+          "unique_questions": 303
         }
       }
     },
@@ -15,7 +15,7 @@
       "attempts_vs_unique": "not exposed by the page counter",
       "count_metric": "displayed_completed_questions",
       "historical_metric_continuity": "unverified_before_first_metadata_snapshot",
-      "last_fetched_at": "2027-01-01T11:37:24+00:00"
+      "last_fetched_at": "2027-01-01T14:04:19+00:00"
     }
   },
   "snapshot_date_semantics": "Date keys in question_counts.json are fetch dates for cumulative snapshots, not dates of study.",
