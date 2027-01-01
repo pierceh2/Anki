@@ -1,8 +1,8 @@
 {
   "new": 105,
   "learn": 32,
-  "review": 690,
-  "total_due": 827,
+  "review": 687,
+  "total_due": 824,
   "decks": [
     {
       "name": "Cardiology",
@@ -26,7 +26,7 @@
       "name": "GRE Vocab",
       "new": 5,
       "learn": 0,
-      "review": 40
+      "review": 37
     },
     {
       "name": "Internal Medicine",
@@ -5799,8 +5799,8 @@
           {
             "deck_id": 1,
             "name": "GRE Vocab",
-            "cards_studied": 0,
-            "answers": 0
+            "cards_studied": 3,
+            "answers": 3
           },
           {
             "deck_id": 1752425211747,
@@ -5925,5 +5925,5 @@
       }
     ]
   },
-  "updated": "2027-01-01T09:51:26+00:00"
+  "updated": "2027-01-01T12:51:28+00:00"
 }

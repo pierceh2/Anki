@@ -822,8 +822,8 @@
         {
           "deck_id": 1,
           "name": "GRE Vocab",
-          "cards_studied": 0,
-          "answers": 0
+          "cards_studied": 3,
+          "answers": 3
         },
         {
           "deck_id": 1752425211747,
@@ -949,5 +949,5 @@
       ]
     }
   ],
-  "generated_at": "2027-01-01T09:51:26+00:00"
+  "generated_at": "2027-01-01T12:51:28+00:00"
 }
